@@ -1,7 +1,8 @@
 // Database setup: SQLite version of sql/create.sql (table + seed rows).
-const Database = require("better-sqlite3");
+// Built-in SQLite (Node 22.5+): no native module to compile on deploy.
+const { DatabaseSync } = require("node:sqlite");
 
-const db = new Database(process.env.DB_PATH || "recipes.db");
+const db = new DatabaseSync(process.env.DB_PATH || "recipes.db");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS recipes (
